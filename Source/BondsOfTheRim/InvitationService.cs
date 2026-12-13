@@ -45,6 +45,21 @@ namespace BondsOfTheRim
                 return true;
             }
 
+            // Vanilla can report a sibling in the Social tab without a direct relation.
+            var sibling = PawnRelationDefOf.Sibling;
+            if (sibling.Worker.InRelation(colonist, visitor))
+            {
+                relationDefName = sibling.defName;
+                return true;
+            }
+
+            var halfSibling = PawnRelationDefOf.HalfSibling;
+            if (halfSibling.Worker.InRelation(colonist, visitor))
+            {
+                relationDefName = halfSibling.defName;
+                return true;
+            }
+
             return false;
         }
 
