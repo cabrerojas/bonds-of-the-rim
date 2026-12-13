@@ -1,6 +1,6 @@
 # Bonds of the Rim
 
-A small RimWorld 1.6 mod: a colonist can ask a close relative, partner, or trusted friend from a non-hostile outside faction to join the colony.
+A RimWorld 1.6 and 1.7 mod: a colonist can ask a close relative, partner, or trusted friend from a non-hostile outside faction to join the colony.
 
 ## MVP rules
 
@@ -15,12 +15,14 @@ A small RimWorld 1.6 mod: a colonist can ask a close relative, partner, or trust
 
 Develop here; do not edit the Steam-managed RimWorld files. Build against your installed game and copy or symlink this whole folder into `RimWorld/Mods/BondsOfTheRim` for local testing.
 
-The project defaults to the Windows Steam location. Override it when needed:
+The project targets .NET 10 and defaults to the Windows Steam RimWorld 1.7 installation root. Override it when needed. The installation root must directly contain `Assembly-CSharp.dll`, `UnityStubs.dll`, and `Waylith.dll`; these remain external build references and are not copied into the mod.
 
 ```powershell
 dotnet build Source/BondsOfTheRim/BondsOfTheRim.csproj `
-  -p:RimWorldManagedPath='C:\path\to\RimWorld\RimWorldWin64_Data\Managed'
+  -p:RimWorldInstallPath='C:\path\to\RimWorld'
 ```
+
+A successful build copies only `BondsOfTheRim.dll` to `1.7/Assemblies/` for the 1.7 package. The existing `1.6/` content layout remains available for RimWorld 1.6.
 
 Run the dependency-free policy checks with:
 
@@ -28,4 +30,4 @@ Run the dependency-free policy checks with:
 dotnet run --project Source/BondsOfTheRim.Tests/BondsOfTheRim.Tests.csproj
 ```
 
-The checks intentionally use no NuGet packages, so they run without network package feeds. The repository needs a .NET SDK capable of building `net472` for the game assembly and `net8.0` for the policy checks. The current WSL environment has no `dotnet` executable, so compile and in-game verification remain pending.
+The checks intentionally use no NuGet packages, so they run without network package feeds. The repository needs a .NET 10 SDK to build the game assembly and a .NET SDK compatible with the policy-check project. The current WSL environment has no `dotnet` executable, so compilation, policy checks, and in-game verification remain pending.

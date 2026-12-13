@@ -1,28 +1,34 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>BondsOfTheRim</AssemblyName>
     <RootNamespace>BondsOfTheRim</RootNamespace>
-    <RimWorldManagedPath Condition="'$(RimWorldManagedPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed</RimWorldManagedPath>
+    <RimWorldInstallPath Condition="'$(RimWorldInstallPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldInstallPath>
   </PropertyGroup>
   <Target Name="ValidateRimWorldReferences" BeforeTargets="ResolveReferences">
-    <Error Condition="!Exists('$(RimWorldManagedPath)\Assembly-CSharp.dll')" Text="Set RimWorldManagedPath to RimWorldWin64_Data\Managed for a RimWorld 1.6 installation." />
+    <Error Condition="!Exists('$(RimWorldInstallPath)\Assembly-CSharp.dll')" Text="Set RimWorldInstallPath to a RimWorld 1.7 installation containing Assembly-CSharp.dll, UnityStubs.dll, and Waylith.dll." />
+    <Error Condition="!Exists('$(RimWorldInstallPath)\UnityStubs.dll')" Text="Set RimWorldInstallPath to a RimWorld 1.7 installation containing Assembly-CSharp.dll, UnityStubs.dll, and Waylith.dll." />
+    <Error Condition="!Exists('$(RimWorldInstallPath)\Waylith.dll')" Text="Set RimWorldInstallPath to a RimWorld 1.7 installation containing Assembly-CSharp.dll, UnityStubs.dll, and Waylith.dll." />
   </Target>
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(RimWorldManagedPath)\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(RimWorldInstallPath)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(RimWorldManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldInstallPath)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldInstallPath)\Waylith.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
   <Target Name="CopyModAssembly" AfterTargets="Build">
-    <MakeDir Directories="$(MSBuildProjectDirectory)\..\..\1.6\Assemblies" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\1.6\Assemblies" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\..\..\1.7\Assemblies" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\..\1.7\Assemblies" />
   </Target>
 </Project>

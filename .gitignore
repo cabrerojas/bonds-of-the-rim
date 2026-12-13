@@ -1,6 +1,7 @@
 [Bb]in/
 [Oo]bj/
 1.6/Assemblies/*.dll
+1.7/Assemblies/*.dll
 *.user
 *.suo
 
