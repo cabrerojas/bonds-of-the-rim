@@ -15,7 +15,19 @@ namespace BondsOfTheRim.Tests
             AssertRelationship("Lover", true);
             AssertRelationship("Friend", true);
             AssertRelationship("Acquaintance", false);
-            AssertRelationship("Grandparent", false);
+            AssertRelationship("ExSpouse", false);
+            AssertRelationship("ExLover", false);
+
+            foreach (var familyRelation in new[]
+            {
+                "Child", "ParentBirth", "Grandparent", "Grandchild", "NephewOrNiece", "UncleOrAunt", "Cousin",
+                "GreatGrandparent", "GreatGrandchild", "GranduncleOrGrandaunt", "GrandnephewOrGrandniece",
+                "CousinOnceRemoved", "SecondCousin", "Kin", "Stepparent", "Stepchild", "ParentInLaw", "ChildInLaw"
+            })
+            {
+                AssertRelationship(familyRelation, true);
+                AssertEqual(RelationshipScene.Family, RelationshipScenePolicy.For(familyRelation), familyRelation);
+            }
 
             AssertEqual(0f, InvitationPolicy.ClampChance(-0.25f), "ClampChance clamps negative values");
             AssertEqual(0.6f, InvitationPolicy.ClampChance(0.6f), "ClampChance preserves valid values");

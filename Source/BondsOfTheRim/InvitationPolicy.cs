@@ -6,20 +6,7 @@ namespace BondsOfTheRim
 
         public static bool IsEligibleRelationship(string relationDefName)
         {
-            switch (relationDefName)
-            {
-                case "Parent":
-                case "Child":
-                case "Sibling":
-                case "HalfSibling":
-                case "Spouse":
-                case "Fiance":
-                case "Lover":
-                case "Friend":
-                    return true;
-                default:
-                    return false;
-            }
+            return RelationshipScenePolicy.For(relationDefName) != RelationshipScene.None;
         }
 
         public static float CalculateAcceptanceChance(string relationDefName, int socialSkill, int visitorOpinion)

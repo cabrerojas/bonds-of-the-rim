@@ -5,7 +5,7 @@ A RimWorld 1.6 and 1.7 mod: a colonist can ask a close relative, partner, or tru
 ## MVP rules
 
 - The action appears when one selected, player-controlled colonist right-clicks an eligible visitor.
-- Eligible direct relations: parent, child, sibling, half-sibling, spouse, fiance, lover, or friend with at least +60 opinion.
+- Eligible relations: base-game blood relatives, stepfamily and in-laws; biological parents from Biotech when enabled; spouses, fiances, lovers, and friends with at least +60 opinion. Family relations count whether stored directly or inferred by the game.
 - The visitor must be alive, humanlike, spawned, non-hostile, unjailed, and belong to a non-player faction.
 - Acceptance chance depends on the relationship, the colonist's Social skill, and the visitor's opinion.
 - Every attempt applies a 10-day cooldown to that visitor, whether it succeeds or fails.

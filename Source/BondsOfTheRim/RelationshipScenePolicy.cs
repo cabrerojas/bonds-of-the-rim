@@ -21,9 +21,26 @@ namespace BondsOfTheRim
                 case "Lover":
                     return RelationshipScene.Romantic;
                 case "Parent":
+                case "ParentBirth":
                 case "Child":
                 case "Sibling":
                 case "HalfSibling":
+                case "Grandparent":
+                case "Grandchild":
+                case "NephewOrNiece":
+                case "UncleOrAunt":
+                case "Cousin":
+                case "GreatGrandparent":
+                case "GreatGrandchild":
+                case "GranduncleOrGrandaunt":
+                case "GrandnephewOrGrandniece":
+                case "CousinOnceRemoved":
+                case "SecondCousin":
+                case "Kin":
+                case "Stepparent":
+                case "Stepchild":
+                case "ParentInLaw":
+                case "ChildInLaw":
                     return RelationshipScene.Family;
                 case "Friend":
                     return RelationshipScene.Friendship;

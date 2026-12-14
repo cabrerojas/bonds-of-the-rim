@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -45,19 +46,17 @@ namespace BondsOfTheRim
                 return true;
             }
 
-            // Vanilla can report a sibling in the Social tab without a direct relation.
-            var sibling = PawnRelationDefOf.Sibling;
-            if (sibling.Worker.InRelation(colonist, visitor))
+            var impliedFamily = DefDatabase<PawnRelationDef>.AllDefsListForReading
+                .Where(def => def.implied && RelationshipScenePolicy.For(def.defName) == RelationshipScene.Family)
+                .OrderBy(def => def.defName == "Kin")
+                .ThenByDescending(def => def.importance);
+            foreach (var relationDef in impliedFamily)
             {
-                relationDefName = sibling.defName;
-                return true;
-            }
-
-            var halfSibling = PawnRelationDefOf.HalfSibling;
-            if (halfSibling.Worker.InRelation(colonist, visitor))
-            {
-                relationDefName = halfSibling.defName;
-                return true;
+                if (relationDef.Worker.InRelation(colonist, visitor))
+                {
+                    relationDefName = relationDef.defName;
+                    return true;
+                }
             }
 
             return false;
