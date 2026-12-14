@@ -1,3 +1,4 @@
+using System.Globalization;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -33,8 +34,23 @@ namespace BondsOfTheRim
                     null);
             }
 
+            var relationLabel = DefDatabase<PawnRelationDef>
+                .GetNamedSilentFail(relationDefName)?.GetGenderSpecificLabel(clickedPawn);
+            if (string.IsNullOrWhiteSpace(relationLabel))
+            {
+                relationLabel = relationDefName == "Friend"
+                    ? "Friend".Translate().ToString()
+                    : "BondsOfTheRim.InviteRelationUnknown".Translate().ToString();
+            }
+
+            var chance = InvitationPolicy.CalculateAcceptanceChance(
+                relationDefName,
+                colonist.skills.GetSkill(SkillDefOf.Social).Level,
+                clickedPawn.relations.OpinionOf(colonist));
+            var percent = (chance * 100f).ToString("F0", CultureInfo.CurrentCulture);
+
             return new FloatMenuOption(
-                "BondsOfTheRim.Invite".Translate(clickedPawn.LabelShort),
+                "BondsOfTheRim.Invite".Translate(clickedPawn.LabelShort, relationLabel, percent),
                 delegate { QueueInvitation(colonist, clickedPawn, scene, relationDefName); });
         }
 

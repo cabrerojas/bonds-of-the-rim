@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <BondsOfTheRim.Invite>Ask {0} to stay</BondsOfTheRim.Invite>
+  <BondsOfTheRim.Invite>Invite {0} to join ({1} · {2}% chance)</BondsOfTheRim.Invite>
+  <BondsOfTheRim.InviteRelationUnknown>unknown relationship</BondsOfTheRim.InviteRelationUnknown>
   <BondsOfTheRim.InviteOnCooldown>{0} needs time before another invitation ({1} days).</BondsOfTheRim.InviteOnCooldown>
   <BondsOfTheRim.Scene.RomanticStarted>{0} and {1} share a private conversation.</BondsOfTheRim.Scene.RomanticStarted>
   <BondsOfTheRim.Scene.FamilyStarted>{0} and {1} reconnect as family.</BondsOfTheRim.Scene.FamilyStarted>
